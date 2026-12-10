@@ -1,0 +1,557 @@
+$color-primary: #E5261E;
+$color-primary-hover: #CC221B;
+$color-dark: #333333;
+$color-gray: #828282;
+$color-light-gray: #F2F2F2;
+$color-white: #FFFFFF;
+$color-scroll: #BDBDBD;
+
+$font-rubik-med: 'Rubik-Medium', sans-serif;
+$font-rubik-reg: 'Rubik-Regular', sans-serif;
+
+@mixin flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin btn-primary($width: auto) {
+    width: $width;
+    height: 38px;
+    border: none;
+    border-radius: 4px;
+    font-family: $font-rubik-med;
+    font-size: 16px;
+    color: $color-white;
+    background-color: $color-primary;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: $color-primary-hover;
+    }
+}
+
+.text-base {
+    font-size: 16px;
+    color: $color-dark;
+}
+
+@font-face {
+    font-family: 'Rubik-Medium';
+    src: url(../fonts/Rubik-Medium.ttf);
+}
+
+@font-face {
+    font-family: 'Rubik-Regular';
+    src: url(../fonts/Rubik-Regular.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-rubik-reg;
+}
+
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.header {
+    min-height: 40px;
+    padding-top: 32px;
+    @include flex-between;
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: 23.76px;
+
+        &_title {
+            font-family: $font-rubik-med;
+            font-size: 20px;
+            color: $color-dark;
+        }
+    }
+
+    &__search-text {
+        width: 320px;
+        height: 25px;
+        border: none;
+        border-bottom: 1px solid $color-dark;
+        font-family: $font-rubik-med;
+        font-size: 16px;
+        color: $color-dark;
+
+        &::placeholder {
+            font-family: $font-rubik-reg;
+            font-size: 16px;
+            color: $color-gray;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__search-bar {
+        margin-left: 32px;
+        border: none;
+        background: none;
+        font-family: $font-rubik-med;
+        font-size: 16px;
+        color: $color-primary;
+        cursor: pointer;
+    }
+
+    &__auth-btn {
+        @include btn-primary(113px);
+    }
+}
+
+.nav {
+    width: 311px;
+    height: 42px;
+    margin: 44px auto 32px;
+    display: flex;
+    justify-content: space-between;
+
+    &__a {
+        font-family: $font-rubik-med;
+        font-size: 28px;
+        color: $color-dark;
+        text-decoration: none;
+
+        &:hover {
+            padding-bottom: 9px;
+            border-bottom: 2px solid $color-primary;
+            color: $color-primary;
+        }
+    }
+}
+
+.gallery {
+    &__new {
+        margin-bottom: 16px;
+        font-family: $font-rubik-med;
+        font-size: 24px;
+        color: $color-dark;
+    }
+
+    &__movie {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 32px;
+
+        &-item {
+            position: relative;
+            width: 280px;
+
+            &-img {
+                width: 280px;
+                height: 370px;
+                border-radius: 8px;
+                object-fit: cover;
+            }
+
+            &-p {
+                margin-top: 16px;
+                font-size: 20px;
+                color: $color-dark;
+            }
+
+            &-description {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 370px;
+                padding: 16px;
+                border-radius: 8px;
+                background-color: rgba(51, 51, 51, 0.8);
+                font-size: 16px;
+                line-height: 140%;
+                color: #f2f2f2;
+                opacity: 0;
+                transition: opacity 0.2s;
+            }
+
+            &:hover &-description {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+.genre-gallery {
+    display: flex;
+    justify-content: space-between;
+}
+
+.genre {
+    position: relative;
+    width: 280px;
+    height: 208px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.15);
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover {
+        opacity: 1;
+    }
+
+    &__emj {
+        font-size: 48px;
+    }
+
+    &__title {
+        position: absolute;
+        top: 160px;
+        font-size: 20px;
+        color: $color-white;
+    }
+}
+
+.comedy {
+    background: linear-gradient(128.73deg, #F2C94C 8.44%, #F29A4A 91.36%);
+}
+
+.drama {
+    background: linear-gradient(127.73deg, #F2994A 8.44%, #EB5757 91.36%);
+}
+
+.sci-fi {
+    background: linear-gradient(127.73deg, #56CCF2 8.44%, #F280ED 91.36%);
+}
+
+.horror {
+    background: linear-gradient(127.73deg, $color-gray 8.44%, $color-dark 91.36%);
+}
+
+.footer {
+    margin-top: 72px;
+    background-color: $color-light-gray;
+
+    &-container {
+        display: flex;
+        align-items: center;
+        height: 120px;
+    }
+
+    &__logo {
+        margin-right: 39.98px;
+        display: flex;
+        align-items: center;
+    }
+
+    &__info-adr {
+        @extend .text-base;
+
+        &:nth-child(2) {
+            margin-top: 6px;
+            margin-bottom: 10px;
+        }
+    }
+
+    &__info-a {
+        font-family: $font-rubik-med;
+        @extend .text-base;
+        text-decoration: none;
+    }
+}
+
+.tvchannels {
+    height: 676px;
+    padding-right: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border: 2px solid transparent;
+        border-radius: 2px;
+        background-color: $color-scroll;
+        background-clip: content-box;
+    }
+}
+
+.tvchannelsItem {
+    height: 162px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background-color: $color-light-gray;
+
+    &_img {
+        width: 400px;
+        height: 64px;
+        object-fit: contain;
+    }
+
+    &_title {
+        font-family: $font-rubik-med;
+        font-size: 20px;
+    }
+}
+
+.tvWholeText {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.tvchannelItem_descr {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.tvchannelTime,
+.tvchannelProgram {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tvchannelTime {
+    flex-shrink: 0;
+}
+
+.tvchannelProgram {
+    flex-grow: 1;
+}
+
+.colorRed {
+    color: $color-primary;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    &__wrapper {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.loginButton {
+    width: 304px;
+    height: 394px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    background-color: $color-white;
+}
+
+.loginTitle {
+    margin-top: 36px;
+    margin-bottom: 24px;
+    font-family: $font-rubik-med;
+    font-size: 28px;
+    color: $color-dark;
+    text-align: center;
+}
+
+.inputFields {
+    width: 100%;
+    padding: 0 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.loginField,
+.passwordField {
+    width: 100%;
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border: none;
+    border-bottom: 1px solid $color-gray;
+    font-family: $font-rubik-reg;
+    font-size: 16px;
+    color: $color-dark;
+    background: transparent;
+    outline: none;
+}
+
+.doRemember {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    margin-bottom: 32px;
+    font-size: 16px;
+    color: $color-dark;
+    cursor: pointer;
+}
+
+.rememberField {
+    width: 20px;
+    height: 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid $color-dark;
+    border-radius: 4px;
+    background-color: transparent;
+    outline: none;
+    cursor: pointer;
+
+    &:checked::after {
+        content: "";
+        position: absolute;
+        width: 5px;
+        height: 10px;
+        margin-top: -2px;
+        border: solid $color-primary;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+}
+
+.login_btn {
+    @include btn-primary(113px);
+    margin-top: auto;
+    margin-bottom: 36px;
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        padding-top: 16px;
+
+        form {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+
+    .header__search-text {
+        width: 100%;
+    }
+
+    .header__search-bar {
+        margin-left: 16px;
+    }
+
+    .header__auth-btn {
+        width: 100%;
+    }
+
+    .nav {
+        width: 100%;
+        margin: 24px auto;
+        justify-content: center;
+        gap: 24px;
+
+        &__a {
+            font-size: 22px;
+        }
+    }
+
+    .gallery__movie {
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+    }
+
+    .gallery__movie-item {
+        width: 100%;
+        max-width: 343px;
+    }
+
+    .gallery__movie-item-img,
+    .gallery__movie-item-description {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 280 / 370;
+    }
+
+    .genre-gallery {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .genre {
+        width: 100%;
+        max-width: 343px;
+    }
+
+    .tvchannels {
+        height: auto;
+        overflow-y: visible;
+    }
+
+    .tvchannelsItem {
+        height: auto;
+        padding: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+
+        &_img {
+            width: 100%;
+            object-position: left;
+        }
+    }
+
+    .footer-container {
+        height: auto;
+        padding: 24px 16px;
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .footer__logo {
+        margin-right: 0;
+    }
+}
